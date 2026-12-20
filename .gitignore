@@ -1,0 +1,14 @@
+# Ignore macOS system files
+.DS_Store
+**/.DS_Store
+
+# Ignore Python bytecode directories
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# My additions
+NST_Code/data
+NST_Code/static/uploads/
+NST_Code/experiment/test_run/
+NST_Code/experiment/my_run/optimizer_*.pth
