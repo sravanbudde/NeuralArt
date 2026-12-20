@@ -2,6 +2,8 @@ import os
 os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
 import os
 import torch
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory
 from flask_wtf import FlaskForm
 from flask_bootstrap import Bootstrap
