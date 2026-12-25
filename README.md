@@ -1,61 +1,55 @@
-# NeuralArt 🎨
+# NeuralArt – Neural Style Transfer
 
-NeuralArt is an AI-powered project that explores the use of deep learning and neural networks to generate artistic transformations from images. It aims to combine artificial intelligence and creativity to produce visually appealing artistic outputs.
+Applies the style of one image to the content of another using Adaptive Instance Normalization (AdaIN), with a Flask web interface.
 
-## 🚀 Features
-- AI-powered artistic image transformation.
-- Deep learning-based image processing.
-- Neural network-based style transfer.
-- Converts ordinary images into artistic representations.
+## Results
 
-## 🛠️ Technologies Used
-- Python
-- Deep Learning
-- PyTorch
-- Neural Networks
-- Computer Vision
+| Content | Style | Output |
+|---|---|---|
+| ![content](Demo_IO_Images/i-p/i_p%20image.jpg) | ![style 1](Demo_IO_Images/i-p/style%201.png) | ![output 1](Demo_IO_Images/o-p/o_p%20style%201.jpg) |
+| ![content](Demo_IO_Images/i-p/i_p%20image.jpg) | ![style 2](Demo_IO_Images/i-p/style%202.jpg) | ![output 2](Demo_IO_Images/o-p/o_p%20style%202.jpg) |
 
-## 📁 Project Structure
-- `NST_Code/` – Contains the Neural Style Transfer implementation and related model files.
+## How It Works
 
-## ⚙️ Installation and Setup
+1. A frozen VGG encoder extracts features from both images.
+2. AdaIN shifts the content features to match the mean and standard deviation of the style features.
+3. A trained decoder turns the result back into an image.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/sravanbudde/NeuralArt.git
-   ```
+The `alpha` value controls strength: 0 keeps the content, 1 applies the full style.
 
-2. Navigate to the project directory:
-   ```bash
-   cd NeuralArt
-   ```
+## Tech Stack
 
-3. Create a virtual environment:
-   ```bash
-   python3 -m venv venv
-   ```
+Python 3.11, PyTorch, torchvision, Flask, Pillow
 
-4. Activate the virtual environment:
-   ```bash
-   source venv/bin/activate
-   ```
+## Setup
 
-5. Install the required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+git clone https://github.com/sravanbudde/NeuralArt.git
+cd NeuralArt
+python3 -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-## ▶️ Usage
-Run the project using the appropriate Python script inside the `NST_Code/` directory.
+## Run the Web App
 
-## 🎯 Objective
-The main objective of NeuralArt is to demonstrate how deep learning techniques can be used to transform images into artistic styles using neural networks.
+```bash
+cd NST_Code
+python app.py
+```
 
-## 👨‍💻 Author
-**Sravan Kumar Budde**
+Open http://localhost:5001. The app loads `experiment/my_run/decoder_5.pth` and resizes inputs to 128 px for faster inference.
 
-GitHub: [@sravanbudde](https://github.com/sravanbudde)
+## Train the Decoder
 
----
+```bash
+cd NST_Code
+python train_mps.py --content_dir <content-folder> --style_dir <style-folder> \
+  --vgg vgg_normalised.pth --experiment my_experiment --epochs 5 --batch_size 8
+```
 
-⭐ If you find this project interesting, feel free to star the repository!
+Training uses CUDA, Apple MPS or CPU, whichever is available.
+
+## Author
+
+**Sravan Kumar Budde** – [@sravanbudde](https://github.com/sravanbudde)
