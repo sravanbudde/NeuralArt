@@ -2,6 +2,8 @@
 
 Applies the style of one image to the content of another using Adaptive Instance Normalization (AdaIN), with a Flask web interface.
 
+**Live app:** https://neuralart-ai-uxb2.onrender.com
+
 ## Results
 
 | Content | Style | Output |
@@ -49,6 +51,10 @@ python train_mps.py --content_dir <content-folder> --style_dir <style-folder> \
 ```
 
 Training uses CUDA, Apple MPS or CPU, whichever is available.
+
+The loss is a content loss plus a weighted style loss on feature means and standard deviations. The optimizer is Adam with learning-rate decay. Decoder and optimizer checkpoints are saved every `--save_interval` epochs.
+
+`train.py` is a variant with local default paths, so pass the folder arguments explicitly.
 
 ## Author
 
